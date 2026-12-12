@@ -50,11 +50,18 @@ button { cursor: pointer; }
 .av { border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex: none; color: #fff; border: 2px solid transparent; line-height: 1; overflow: hidden; }
 .av.off { background: #fff !important; color: var(--sub); border: 2px dashed var(--off) !important; }
 .avs { display: inline-flex; gap: 3px; flex-wrap: wrap; align-items: center; }
+/* One-line avatar rows (AvatarRows): all avatars, or the first two and "…" when they do not fit. */
+.av-row { display: inline-flex; gap: 3px; align-items: center; flex: none; flex-wrap: nowrap; }
+.av-row > .more { display: none; margin-left: 2px; }
+[data-fit].short .av-row > .av:nth-child(n+3) { display: none; }
+[data-fit].short .av-row > .more { display: inline; }
+[data-fit].squeezed, [data-fit].squeezed .av-row { flex-wrap: wrap; }
 
 .hero { background: var(--pri); color: #fff; border-radius: 20px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
 .hero .amount { font-size: 32px; font-weight: 900; overflow-wrap: anywhere; line-height: 1.2; }
 .hero .meta { font-size: 13px; }
 .hero .av { border-color: #fff; }
+.hero-avs { display: inline-flex; flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; }
 
 .tabs, .seg { display: flex; gap: 4px; background: var(--seg); border-radius: 14px; padding: 4px; }
 .tabs button, .seg button { flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: none; font-weight: 700; color: var(--sub); }
@@ -68,8 +75,9 @@ button { cursor: pointer; }
 .exp .top { display: flex; gap: 8px; align-items: baseline; }
 .exp .name { font-weight: 700; flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .exp .amt { font-weight: 900; font-size: 17px; white-space: nowrap; }
-.split-line { font-size: 14px; color: var(--sub); display: flex; align-items: center; flex-wrap: nowrap; gap: 3px; min-width: 0; }
-.split-line .who { display: inline-flex; gap: 3px; overflow: hidden; flex-wrap: nowrap; }
+.split-line { font-size: 14px; color: var(--sub); display: flex; align-items: center; flex-wrap: nowrap; gap: 3px; min-width: 0; white-space: nowrap; }
+.split-line > * { flex: none; }
+.split-line .tail { margin-left: 2px; }
 .orig { font-size: 13px; color: var(--sub); text-align: right; }
 
 .actions { display: flex; gap: 8px; }
