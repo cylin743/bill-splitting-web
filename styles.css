@@ -101,6 +101,12 @@ button { cursor: pointer; }
 .net .val .k { font-size: 12px; font-weight: 700; }
 .net .val .v { font-size: 18px; font-weight: 900; white-space: nowrap; }
 .get { color: var(--get); } .pay { color: var(--pay); } .ok { color: var(--pri); }
+.owing { background: var(--soft); border-radius: 14px; padding: 12px 16px; font-size: 14px; line-height: 1.8; }
+.paid-btn { min-width: 96px; min-height: 48px; padding: 0 10px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-weight: 700; font-size: 14px; background: #fff; border: 2px solid var(--line); color: var(--sub); flex: none; }
+.paid-btn[aria-checked="true"] { background: var(--pri); border-color: var(--pri); color: #fff; }
+.payer-tag { min-width: 96px; text-align: center; font-size: 13px; color: var(--sub); flex: none; }
+.opt { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.opt .check { flex: none; }
 
 .fab { position: fixed; right: max(20px, calc(50vw - 280px)); bottom: calc(24px + env(safe-area-inset-bottom)); height: 60px; padding: 0 24px; border-radius: 20px; background: var(--ink); color: #fff; display: flex; align-items: center; gap: 8px; border: 0; font-weight: 700; font-size: 17px; box-shadow: 0 8px 20px rgba(22,35,31,.3); z-index: 6; }
 .fab-space { height: 96px; flex: none; }
